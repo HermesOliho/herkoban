@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Sokkoban</title>
+        <link rel="stylesheet" href="assets/css/main.css" />
+    </head>
+    <body>
+        <!-- L'interface de jeu -->
+        <main>
+            <!-- La toolbar -->
+            <div class="toolbar" id="toolbar">
+                <h1>Sokkoban</h1>
+                <!-- Niveau -->
+                <div>Niveau 1</div>
+            </div>
+            <!-- Le container (terrain de jeu) -->
+            <div class="container" id="container">
+                <div class="ground" id="ground"></div>
+            </div>
+            <!-- La status bar -->
+            <div class="statusbar" id="statusbar">
+                <!-- Stats -->
+                <div class="stats">
+                    <!-- Points de vie -->
+                    <div class="stat">
+                        <strong>HP :</strong> <span id="hp">100</span> / 100
+                    </div>
+                    <!-- Force -->
+                    <div class="stat">
+                        <strong>Strength :</strong>
+                        <span id="strength">30</span> / 30
+                    </div>
+                    <!-- Objets trouvés -->
+                    <div class="stat">
+                        <strong>Found objects :</strong>
+                        <span id="foundObjects">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Charger les scripts JS -->
+        <script type="module" src="assets/js/app.js"></script>
+    </body>
+</html>
