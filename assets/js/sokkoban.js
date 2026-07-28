@@ -12,7 +12,7 @@ export default class Sokkoban {
      */
     _ground;
     /**
-     * @type {HTMLDivElement[]} _cells
+     * @type {HTMLDivElement[][]} _cells
      */
     _cells;
     /**
@@ -57,11 +57,17 @@ export default class Sokkoban {
     _initTheGround() {
         this._ground.style.gridTemplateColumns = `repeat(${this._size}, 1fr)`;
         this._ground.style.gridTemplateRows = `repeat(${this._size}, 1fr)`;
-        for (let i = 0; i <= this._size ** 2; i++) {
-            const cell = document.createElement("div");
-            cell.className = "cell";
-            this._ground.appendChild(cell);
-            this._cells.push(cell);
+        for (let i = 0; i < this._size; i++) {
+            for (let j = 0; j < this._size; j++) {
+                const cell = document.createElement("div");
+                cell.className = "cell";
+                // Place the character at the first position
+                if (i === 0 && j === 0) {
+                    cell.classList.add("character");
+                }
+                this._ground.appendChild(cell);
+                this._cells.push(cell);
+            }
         }
     }
 }
