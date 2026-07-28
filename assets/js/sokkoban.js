@@ -178,6 +178,9 @@ export default class Sokkoban {
      * @param {Number} y
      */
     _moveTheCharacter(x, y) {
+        if (this._hp < 1) {
+            return;
+        }
         this._cells[this._characterPosition.x][
             this._characterPosition.y
         ].className = "cell";
@@ -191,6 +194,7 @@ export default class Sokkoban {
         } else {
             this._handleCollusion();
         }
+
         this._cells[this._characterPosition.x][
             this._characterPosition.y
         ].className = "cell character";
