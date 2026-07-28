@@ -252,7 +252,8 @@ export default class Sokkoban {
      * @param {Number} y
      */
     _moveTheCharacter(x, y) {
-        const previousPosition = this._characterPosition;
+        let previousPosition = { x: 0, y: 0 };
+        Object.assign(previousPosition, this._characterPosition);
         if (this._hp < 1) {
             return;
         }
@@ -269,11 +270,7 @@ export default class Sokkoban {
         } else {
             this._handleCollusion();
         }
-        if (
-            this._cells[this._characterPosition.x][
-                this._characterPosition.y
-            ].classList.contains("walls")
-        ) {
+        if (this._isAWallAtPosition(this._characterPosition)) {
             this._characterPosition = previousPosition;
             this._handleCollusion();
         }
@@ -311,5 +308,18 @@ export default class Sokkoban {
                 clearTimeout(this._groundTimeout);
             }
         }, 500);
+    }
+
+    /**
+     *
+     * @param {{x: number, y: number}} position
+     */
+    _isAWallAtPosition(position) {
+        for (const wall of this._walls) {
+            if (wall.x === position.x && wall.y === position.y) {
+                return true;
+            }
+        }
+        return false;
     }
 }
