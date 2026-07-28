@@ -5,13 +5,14 @@
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 body {
-    background-color: aliceblue;
+    background: #63a757;
 }
 main {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 50px 1fr 50px;
     height: 100dvh;
+    width: 100vw;
     overflow: hidden;
     .toolbar {
         background: rgb(255, 254, 250);
@@ -27,11 +28,12 @@ main {
         display: flex;
         align-items: center;
         justify-content: center;
+        width: inherit;
         .ground {
             background: #63a757;
             padding: 0.25rem;
-            width: 100%;
-            /* height: 100%; */
+            width: calc(100% - 0.25rem * 2);
+            height: calc(100% - 6.5rem);
             max-width: calc(420px + 0.25rem * 2);
             aspect-ratio: 1/1;
             display: grid;
@@ -62,6 +64,45 @@ main {
                 }
             }
         }
+        .tactile-commands {
+            display: none;
+            width: 100%;
+            height: 5.5rem;
+            .movements {
+                display: block;
+                width: 5.5rem;
+                height: 100%;
+                position: relative;
+                .move {
+                    border: none;
+                    outline: none;
+                    background: transparent;
+                    cursor: pointer;
+                    font-size: 1.7rem;
+                    position: absolute;
+                    &[data-direction="up"] {
+                        top: 0;
+                        left: 50%;
+                        transform: translateX(-50%);
+                    }
+                    &[data-direction="right"] {
+                        right: 0;
+                        top: 50%;
+                        transform: translateY(-50%);
+                    }
+                    &[data-direction="down"] {
+                        bottom: 0;
+                        left: 50%;
+                        transform: translateX(-50%);
+                    }
+                    &[data-direction="left"] {
+                        left: 0;
+                        top: 50%;
+                        transform: translateY(-50%);
+                    }
+                }
+            }
+        }
     }
     .statusbar {
         background: linear-gradient(
@@ -76,6 +117,20 @@ main {
             justify-content: space-around;
             height: 100%;
             font-family: Georgia, "Times New Roman", Times, serif;
+        }
+    }
+}
+
+/* Pour les petits et moyens écrans */
+@media (max-width: 900px) {
+    main {
+        .container {
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            .tactile-commands {
+                display: flex;
+            }
         }
     }
 }

@@ -20,6 +20,10 @@ export default class Sokkoban {
      */
     _statusbar;
     /**
+     * @type {?HTMLDivElement} _statusbar
+     */
+    _tactileCommandsContainer;
+    /**
      * @type {Number} _size
      */
     _size;
@@ -70,8 +74,9 @@ export default class Sokkoban {
      * @param {HTMLDivElement} container
      * @param {HTMLDivElement} statusbar
      * @param {Number} size
+     * @param {{tactileCommandsContainer: HTMLDivElement}|null} [options=null]
      */
-    constructor(toolbar, container, statusbar, size) {
+    constructor(toolbar, container, statusbar, size, options = null) {
         // Check given values
         if (!toolbar || !container || !statusbar) {
             throw new Error(
@@ -91,6 +96,9 @@ export default class Sokkoban {
         this._statusbar = statusbar;
         this._size = parseInt(Number(size));
         this._characterPosition = { x: 0, y: 0 };
+        if (options && options.tactileCommandsContainer) {
+            this._tactileCommandsContainer = options.tactileCommandsContainer;
+        }
         // Init the game
         this._initTheGround();
         this._initStats();
@@ -121,31 +129,78 @@ export default class Sokkoban {
          * @param {KeyboardEvent} event
          */
         const handleKeyup = (event) => {
-            console.log(event.key);
-            if (event.key === "ArrowUp") {
-                this._moveTheCharacter(
-                    this._characterPosition.x - 1,
-                    this._characterPosition.y,
-                );
-            } else if (event.key === "ArrowDown") {
-                this._moveTheCharacter(
-                    this._characterPosition.x + 1,
-                    this._characterPosition.y,
-                );
-            } else if (event.key === "ArrowLeft") {
-                this._moveTheCharacter(
-                    this._characterPosition.x,
-                    this._characterPosition.y - 1,
-                );
-            } else if (event.key === "ArrowRight") {
-                this._moveTheCharacter(
-                    this._characterPosition.x,
-                    this._characterPosition.y + 1,
-                );
+            switch (event.key) {
+                case "ArrowUp":
+                    this._moveTheCharacter(
+                        this._characterPosition.x - 1,
+                        this._characterPosition.y,
+                    );
+                    break;
+                case "ArrowDown":
+                    this._moveTheCharacter(
+                        this._characterPosition.x + 1,
+                        this._characterPosition.y,
+                    );
+                    break;
+                case "ArrowLeft":
+                    this._moveTheCharacter(
+                        this._characterPosition.x,
+                        this._characterPosition.y - 1,
+                    );
+                    break;
+                case "ArrowRight":
+                    this._moveTheCharacter(
+                        this._characterPosition.x,
+                        this._characterPosition.y + 1,
+                    );
+                    break;
+            }
+        };
+        /**
+         *
+         * @param {PointerEvent} event
+         */
+        const handleTactileMoveBtnClick = (event) => {
+            switch (event.target.dataset.direction) {
+                case "up":
+                    this._moveTheCharacter(
+                        this._characterPosition.x - 1,
+                        this._characterPosition.y,
+                    );
+                    break;
+                case "down":
+                    this._moveTheCharacter(
+                        this._characterPosition.x + 1,
+                        this._characterPosition.y,
+                    );
+                    break;
+                case "left":
+                    this._moveTheCharacter(
+                        this._characterPosition.x,
+                        this._characterPosition.y - 1,
+                    );
+                    break;
+                case "right":
+                    this._moveTheCharacter(
+                        this._characterPosition.x,
+                        this._characterPosition.y + 1,
+                    );
+                    break;
             }
         };
         // Listen direction keys pressing
         document.addEventListener("keyup", handleKeyup);
+        // Listen tactile movements commands pressing
+        if (this._tactileCommandsContainer) {
+            this._tactileCommandsContainer
+                .querySelectorAll(".move")
+                .forEach((moveBtn) => {
+                    moveBtn.addEventListener(
+                        "click",
+                        handleTactileMoveBtnClick,
+                    );
+                });
+        }
     }
 
     _initStats() {

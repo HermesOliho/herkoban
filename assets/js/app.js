@@ -5,5 +5,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const toolbar = document.getElementById("toolbar");
     const container = document.getElementById("container");
     const statusbar = document.getElementById("statusbar");
-    const game = new Sokkoban(toolbar, container, statusbar, 8);
+    const tactileCommandsContainer = document.getElementById("tactileCommands");
+    // Init the game
+    const game = new Sokkoban(toolbar, container, statusbar, 7, {
+        tactileCommandsContainer: tactileCommandsContainer,
+    });
 });

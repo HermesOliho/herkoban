@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Sokkoban</title>
+        <title>Herkoban</title>
         <link rel="stylesheet" href="assets/css/main.css" />
     </head>
     <body>
@@ -11,13 +11,30 @@
         <main>
             <!-- La toolbar -->
             <div class="toolbar" id="toolbar">
-                <h1>Sokkoban</h1>
+                <h1>
+                    <span style="color: #63a757">Her</span
+                    ><span
+                        style="
+                            font-style: italic;
+                            color: rgba(210, 105, 30, 0.879);
+                        "
+                        >koban</span
+                    >
+                </h1>
                 <!-- Niveau -->
                 <div>Niveau 1</div>
             </div>
             <!-- Le container (terrain de jeu) -->
             <div class="container" id="container">
                 <div class="ground" id="ground"></div>
+                <div class="tactile-commands" id="tactileCommands">
+                    <div class="movements">
+                        <button class="move" data-direction="up">⬆️</button>
+                        <button class="move" data-direction="right">➡️</button>
+                        <button class="move" data-direction="down">⬇️</button>
+                        <button class="move" data-direction="left">⬅️</button>
+                    </div>
+                </div>
             </div>
             <!-- La status bar -->
             <div class="statusbar" id="statusbar">
@@ -25,16 +42,16 @@
                 <div class="stats">
                     <!-- Points de vie -->
                     <div class="stat">
-                        <strong>HP :</strong> <span id="hp">100</span> / 100
+                        <strong>♦️</strong> <span id="hp">100</span>
                     </div>
                     <!-- Force -->
                     <div class="stat">
-                        <strong>Strength :</strong>
-                        <span id="strength">30</span> / 30
+                        <strong>💪</strong>
+                        <span id="strength">30</span>
                     </div>
                     <!-- Objets trouvés -->
                     <div class="stat">
-                        <strong>Found objects :</strong>
+                        <strong>🗃️</strong>
                         <span id="foundObjects">0</span>
                     </div>
                 </div>
