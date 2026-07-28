@@ -68,6 +68,17 @@ export default class Sokkoban {
      */
     _groundTimeout = null;
 
+    // Walls
+    /**
+     * @type {{x: Number, y: Number}[]}
+     */
+    _walls = [];
+    // Boxes
+    /**
+     * @type {{x: Number, y: Number}[]}
+     */
+    _boxes = [];
+
     /**
      *
      * @param {HTMLDivElement} toolbar
@@ -110,12 +121,20 @@ export default class Sokkoban {
         this._ground.style.gridTemplateRows = `repeat(${this._size}, 1fr)`;
         for (let i = 0; i < this._size; i++) {
             this._cells.push([]);
+            let insertedWalls = 0;
             for (let j = 0; j < this._size; j++) {
                 const cell = document.createElement("div");
                 cell.className = "cell";
                 // Place the character at the first position
                 if (i === 0 && j === 0) {
                     cell.classList.add("character");
+                } else if (
+                    insertedWalls < 2 &&
+                    parseInt(Math.random() * 10) % 4 == 0
+                ) {
+                    cell.classList.add("wall");
+                    this._walls.push({ x: i, y: j });
+                    insertedWalls++;
                 }
                 this._ground.appendChild(cell);
                 this._cells[i].push(cell);
@@ -233,6 +252,7 @@ export default class Sokkoban {
      * @param {Number} y
      */
     _moveTheCharacter(x, y) {
+        const previousPosition = this._characterPosition;
         if (this._hp < 1) {
             return;
         }
@@ -247,6 +267,14 @@ export default class Sokkoban {
         if (y >= 0 && y < this._size) {
             this._characterPosition.y = y;
         } else {
+            this._handleCollusion();
+        }
+        if (
+            this._cells[this._characterPosition.x][
+                this._characterPosition.y
+            ].classList.contains("walls")
+        ) {
+            this._characterPosition = previousPosition;
             this._handleCollusion();
         }
 
