@@ -6,8 +6,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const container = document.getElementById("container");
     const statusbar = document.getElementById("statusbar");
     const tactileCommandsContainer = document.getElementById("tactileCommands");
+    const refreshGround = document.getElementById("newGround");
     // Init the game
-    const game = new Sokkoban(toolbar, container, statusbar, 7, {
+    const game = new Sokkoban(toolbar, container, statusbar, 8, {
         tactileCommandsContainer: tactileCommandsContainer,
+        newGroundCommand: refreshGround,
     });
 });

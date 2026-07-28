@@ -78,6 +78,11 @@ export default class Sokkoban {
      * @type {{x: Number, y: Number}[]}
      */
     _boxes = [];
+    // New ground command
+    /**
+     * @type {?HTMLButtonElement}
+     */
+    _newGroundCommand;
 
     /**
      *
@@ -85,7 +90,7 @@ export default class Sokkoban {
      * @param {HTMLDivElement} container
      * @param {HTMLDivElement} statusbar
      * @param {Number} size
-     * @param {{tactileCommandsContainer: HTMLDivElement}|null} [options=null]
+     * @param {{tactileCommandsContainer: HTMLDivElement, newGroundCommand: HTMLButtonElement}|null} [options=null]
      */
     constructor(toolbar, container, statusbar, size, options = null) {
         // Check given values
@@ -107,8 +112,14 @@ export default class Sokkoban {
         this._statusbar = statusbar;
         this._size = parseInt(Number(size));
         this._characterPosition = { x: 0, y: 0 };
-        if (options && options.tactileCommandsContainer) {
-            this._tactileCommandsContainer = options.tactileCommandsContainer;
+        if (options) {
+            if (options.tactileCommandsContainer) {
+                this._tactileCommandsContainer =
+                    options.tactileCommandsContainer;
+            }
+            if (options.newGroundCommand) {
+                this._newGroundCommand = options.newGroundCommand;
+            }
         }
         // Init the game
         this._initTheGround();
@@ -117,6 +128,12 @@ export default class Sokkoban {
     }
 
     _initTheGround() {
+        console.log("Ground init");
+        this._boxes = [];
+        this._walls = [];
+        this._cells = [];
+        this._characterPosition = { x: 0, y: 0 };
+        this._ground.innerHTML = "";
         this._ground.style.gridTemplateColumns = `repeat(${this._size}, 1fr)`;
         this._ground.style.gridTemplateRows = `repeat(${this._size}, 1fr)`;
         for (let i = 0; i < this._size; i++) {
@@ -219,6 +236,12 @@ export default class Sokkoban {
                         handleTactileMoveBtnClick,
                     );
                 });
+        }
+        // Handle new ground command
+        if (this._newGroundCommand) {
+            this._newGroundCommand.addEventListener("click", () => {
+                this._initTheGround();
+            });
         }
     }
 
