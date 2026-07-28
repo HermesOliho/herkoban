@@ -32,11 +32,15 @@ main {
             padding: 0.25rem;
             width: 100%;
             /* height: 100%; */
-            max-width: 420px;
+            max-width: calc(420px + 0.25rem * 2);
             aspect-ratio: 1/1;
             display: grid;
             /* gap: 0.125rem; */
             padding: 0.125rem;
+            border: 0.25rem solid transparent;
+            &.red {
+                border-color: darkred;
+            }
             .cell {
                 background: url("/assets/img/grass.png");
                 background-size: cover;

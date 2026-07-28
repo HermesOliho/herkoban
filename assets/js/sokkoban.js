@@ -27,6 +27,42 @@ export default class Sokkoban {
      * @type {{x: Number, y: Number}} _size The character's position details (X and Y)
      */
     _characterPosition;
+    // Stats
+    /**
+     * @type {Number}
+     */
+    _hp;
+    /**
+     * @type {Number}
+     */
+    _strength;
+    /**
+     * @type {Number}
+     */
+    _foundObjects;
+    // Stats indicators
+    /**
+     * @type {?HTMLSpanElement}
+     */
+    _hpIndicator;
+    /**
+     * @type {?HTMLSpanElement}
+     */
+    _strengthIndicator;
+    /**
+     * @type {?HTMLSpanElement}
+     */
+    _foundObjectsIndicator;
+
+    // Ground interval and timeout
+    /**
+     * @type {?Number}
+     */
+    _groundInterval = null;
+    /**
+     * @type {?Number}
+     */
+    _groundTimeout = null;
 
     /**
      *
@@ -57,6 +93,7 @@ export default class Sokkoban {
         this._characterPosition = { x: 0, y: 0 };
         // Init the game
         this._initTheGround();
+        this._initStats();
         this._initMovementHandlers();
     }
 
@@ -111,6 +148,30 @@ export default class Sokkoban {
         document.addEventListener("keyup", handleKeyup);
     }
 
+    _initStats() {
+        this._hp = 100;
+        this._strength = 30;
+        this._foundObjects = 0;
+        this._hpIndicator = document.getElementById("hp");
+        this._strengthIndicator = document.getElementById("strength");
+        this._foundObjectsIndicator = document.getElementById("foundObjects");
+        this._refreshStats();
+    }
+
+    _refreshStats() {
+        const formatter = Intl.NumberFormat("fr");
+        if (this._hpIndicator) {
+            this._hpIndicator.innerText =
+                this._hp < 100 ? `0${this._hp}` : this._hp;
+        }
+        if (this._strengthIndicator) {
+            this._strengthIndicator.innerText = this._strength;
+        }
+        if (this._foundObjectsIndicator) {
+            this._foundObjectsIndicator.innerText = this._foundObjects;
+        }
+    }
+
     /**
      *
      * @param {Number} x
@@ -122,12 +183,46 @@ export default class Sokkoban {
         ].className = "cell";
         if (x >= 0 && x < this._size) {
             this._characterPosition.x = x;
+        } else {
+            this._handleCollusion();
         }
         if (y >= 0 && y < this._size) {
             this._characterPosition.y = y;
+        } else {
+            this._handleCollusion();
         }
         this._cells[this._characterPosition.x][
             this._characterPosition.y
         ].className = "cell character";
+    }
+
+    /**
+     *
+     * @param {Number} hp
+     */
+    _handleCollusion(hp = 10) {
+        // Reduce HP because there's a collusion
+        this._hp -= 10;
+        this._refreshStats();
+        // Clear existing ground interval and time out
+        if (this._groundInterval) {
+            clearInterval(this._groundInterval);
+        }
+        if (this._groundTimeout) {
+            clearInterval(this._groundTimeout);
+        }
+        // Create a bling animation on the ground's border
+        this._groundInterval = setInterval(() => {
+            this._ground.classList.toggle("red");
+        }, 100);
+        this._groundTimeout = setTimeout(() => {
+            if (this._groundInterval) {
+                clearInterval(this._groundInterval);
+            }
+            this._ground.classList.remove("red");
+            if (this._groundTimeout) {
+                clearTimeout(this._groundTimeout);
+            }
+        }, 500);
     }
 }
