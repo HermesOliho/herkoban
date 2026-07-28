@@ -50,6 +50,12 @@ main {
                     background: url("/assets/img/dwarf_male.png");
                     background-size: cover;
                 }
+                &.locked:not(&.character) {
+                    filter: sepia(50%);
+                    &.wall {
+                        filter: grayscale(100%);
+                    }
+                }
                 &.wall {
                     background: url("/assets/img/wall.png");
                     background-size: cover;

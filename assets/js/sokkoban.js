@@ -278,6 +278,14 @@ export default class Sokkoban {
         this._cells[this._characterPosition.x][
             this._characterPosition.y
         ].className = "cell character";
+
+        if (this._hp < 1) {
+            this._cells.forEach((row) => {
+                row.forEach((cell) => {
+                    cell.classList.add("locked");
+                });
+            });
+        }
     }
 
     /**
