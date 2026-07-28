@@ -45,10 +45,12 @@ main {
             }
             .cell {
                 background: url("/assets/img/grass.png");
-                background-size: cover;
+                background-size: contain;
+                background-repeat: no-repeat;
                 &.character {
                     background: url("/assets/img/dwarf_male.png");
-                    background-size: cover;
+                    background-size: contain;
+                    background-repeat: no-repeat;
                 }
                 &.locked:not(&.character) {
                     filter: sepia(50%);
@@ -58,15 +60,18 @@ main {
                 }
                 &.wall {
                     background: url("/assets/img/wall.png");
-                    background-size: cover;
+                    background-size: contain;
+                    background-repeat: no-repeat;
                 }
                 &.box {
                     background: url("/assets/img/box.png");
-                    background-size: cover;
+                    background-size: contain;
+                    background-repeat: no-repeat;
                 }
                 &.box-open {
                     background: url("/assets/img/open-box.png");
-                    background-size: cover;
+                    background-size: contain;
+                    background-repeat: no-repeat;
                 }
             }
         }
